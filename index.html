@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Você 💖</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+    body {
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .card {
+      background: #fff;
+      width: 90%;
+      max-width: 700px;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      text-align: center;
+      animation: fadeIn 1.5s ease;
+    }
+    h1 {
+      color: #ff4d6d;
+      margin-bottom: 10px;
+      font-size: 2.2rem;
+    }
+    h2 {
+      font-weight: normal;
+      color: #555;
+      margin-bottom: 25px;
+    }
+    .message {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+    .highlight {
+      color: #ff4d6d;
+      font-weight: bold;
+    }
+    .cube {
+      margin: 30px auto;
+      width: 160px;
+      height: 160px;
+      position: relative;
+      transform-style: preserve-3d;
+      cursor: grab;
+    }
+    .cube div {
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      background: rgba(255,77,109,0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 2rem;
+      border-radius: 14px;
+      user-select: none;
+    }
+    .front  { transform: translateZ(60px); }
+    .back   { transform: rotateY(180deg) translateZ(60px); }
+    .right  { transform: rotateY(90deg) translateZ(60px); }
+    .left   { transform: rotateY(-90deg) translateZ(60px); }
+    .top    { transform: rotateX(90deg) translateZ(60px); }
+    .bottom { transform: rotateX(-90deg) translateZ(60px); }
+
+    button {
+      margin-top: 25px;
+      background: #ff4d6d;
+      color: #fff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    button:hover {
+      background: #e63e5c;
+      transform: scale(1.05);
+    }
+
+    
+      to { transform: rotateX(360deg) rotateY(360deg); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    footer {
+      margin-top: 30px;
+      font-size: 0.9rem;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Feliz Aniversário 🎉</h1>
+    <h2>Para <span class="highlight">Heloisa</span></h2>
+
+    <p class="message">
+      Desde o dia em que a gente começou a conversar, algo em mim ficou mais leve.
+      Seu jeito, sua voz, suas risadas e até os silêncios fazem meus dias serem melhores.
+      <br><br>
+      Eu não sei explicar exatamente quando aconteceu, só sei que aconteceu…
+      e hoje eu queria te dar algo diferente, feito com carinho, só pra você.
+    </p>
+
+    <div class="cube">
+      <div class="front">💖</div>
+      <div class="back">✨</div>
+      <div class="right">🎂</div>
+      <div class="left">🧲</div>
+      <div class="top">😊</div>
+      <div class="bottom">💌</div>
+    </div>
+
+    <p class="message">
+      Que esse novo ano venha com tudo que te faz sorrir,
+      e que eu possa continuar fazendo parte dos seus dias,
+      nem que seja aos poucos.
+    </p>
+
+    <button onclick="showSurprise()">Clica aqui 💝</button>
+
+    <footer id="surprise" style="display:none;">
+      <br>
+      <strong>PS:</strong> Esse site é só um pedacinho do carinho que eu tenho por você.
+    </footer>
+  </div>
+
+  <script>
+    let cube = document.querySelector('.cube');
+    let isDragging = false;
+    let startX, startY;
+    let rotationX = 0;
+    let rotationY = 0;
+
+    cube.addEventListener('mousedown', (e) => {
+      isDragging = true;
+      startX = e.clientX;
+      startY = e.clientY;
+      cube.style.cursor = 'grabbing';
+    });
+
+    document.addEventListener('mouseup', () => {
+      isDragging = false;
+      cube.style.cursor = 'grab';
+    });
+
+    document.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      const deltaX = e.clientX - startX;
+      const deltaY = e.clientY - startY;
+      rotationY += deltaX * 0.5;
+      rotationX -= deltaY * 0.5;
+      cube.style.transform = `rotateX(${rotationX}deg) rotateY(${rotationY}deg)`;
+      startX = e.clientX;
+      startY = e.clientY;
+    });
+
+    function showSurprise() {
+      document.getElementById('surprise').style.display = 'block';
+      alert('Esse presente é simples, mas foi feito pensando em você 💕');
+    }
+  </script>
+</body>
+</html>
